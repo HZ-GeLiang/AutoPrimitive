@@ -163,6 +163,23 @@ namespace AutoPrimitive
         {
             return h<DateTime>(() =>
             {
+                if (DateTimeConverter.TryParseFormats(PrimitiveDefault.Value, out var dt2))
+                {
+                    return dt2;
+                }
+                if (DateTimeConverter.TryParseYmdHms(PrimitiveDefault.Value, out var dt3))
+                {
+                    return dt3;
+                }
+                if (DateTimeConverter.TryParseYmd(PrimitiveDefault.Value, out var dt4))
+                {
+                    return dt4;
+                }
+                //Excel 日期序列号, 如 45292 => 2024-01-01（需要在 JS 时间戳之前解析）
+                if (DateTimeConverter.TryParseExcelSerial(PrimitiveDefault.Value, out var dt5))
+                {
+                    return dt5;
+                }
                 if (Convert_JS_timestamp(PrimitiveDefault.Value, out var dt))
                 {
                     return dt;
@@ -179,6 +196,23 @@ namespace AutoPrimitive
                 if (PrimitiveDefault == null)
                 {
                     return null;
+                }
+                if (DateTimeConverter.TryParseFormats(PrimitiveDefault.Value, out var dt2))
+                {
+                    return dt2;
+                }
+                if (DateTimeConverter.TryParseYmdHms(PrimitiveDefault.Value, out var dt3))
+                {
+                    return dt3;
+                }
+                if (DateTimeConverter.TryParseYmd(PrimitiveDefault.Value, out var dt4))
+                {
+                    return dt4;
+                }
+                //Excel 日期序列号, 如 45292 => 2024-01-01（需要在 JS 时间戳之前解析）
+                if (DateTimeConverter.TryParseExcelSerial(PrimitiveDefault.Value, out var dt5))
+                {
+                    return dt5;
                 }
                 if (Convert_JS_timestamp(PrimitiveDefault.Value, out var dt))
                 {

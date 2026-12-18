@@ -157,6 +157,14 @@ namespace AutoPrimitive
                 }
 
                 {
+                    //Excel 日期序列号, 如 45292 => 2024-01-01（需要在 JS 时间戳之前解析）
+                    if (DateTimeConverter.TryParseExcelSerial(primitive.Value, out var dt))
+                    {
+                        return dt;
+                    }
+                }
+
+                {
                     //JS时间戳
                     if (JsTimeConverter._JS_timestamp.Contains(t_type))
                     {
@@ -201,11 +209,18 @@ namespace AutoPrimitive
         {
             if (primitive.Value != null)
             {
+                //Excel 日期序列号, 如 45292 => 2024-01-01（需要在 JS 时间戳之前解析）
+                if (DateTimeConverter.TryParseExcelSerial(primitive.Value, out var serialDt))
+                {
+                    return serialDt;
+                }
+
                 //尝试进行js时间戳的转换
                 if (JsTimeConverter.Convert_JS_timestamp(primitive, out var dt))
                 {
                     return dt;
                 }
+
                 return Convert.ToDateTime(primitive.Value);
             }
             return default(DateTime?);
